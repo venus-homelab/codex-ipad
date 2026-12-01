@@ -1,0 +1,33 @@
+[package]
+name = "codex-tcp-tunnel"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lib]
+doctest = false
+
+[dependencies]
+anyhow = { workspace = true }
+bytes = { workspace = true }
+clap = { workspace = true, features = ["derive"] }
+h2 = "0.4.19"
+h3 = { path = "../../gitfetch/h3/h3" }
+h3-quinn = { path = "../../gitfetch/h3/h3-quinn" }
+http = { workspace = true }
+hyper-rustls = { version = "0.27", default-features = false, features = ["http1", "ring", "tls12"] }
+hyper-util = { workspace = true, features = ["client-legacy", "client-proxy", "client-proxy-system", "http1"] }
+quinn = { version = "0.11", default-features = false, features = ["runtime-tokio", "rustls-ring"] }
+rustls = { workspace = true, features = ["ring", "std"] }
+rustls-native-certs = { workspace = true }
+tokio = { workspace = true, features = ["io-util", "macros", "net", "rt-multi-thread", "sync", "time"] }
+tokio-rustls = { workspace = true }
+tower-service = "0.3"
+url = { workspace = true }
+
+[dev-dependencies]
+pretty_assertions = { workspace = true }
+rcgen = { workspace = true }
+
+[lints]
+workspace = true
